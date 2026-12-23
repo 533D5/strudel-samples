@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machinedrum · aide-mémoire Strudel</title>
+<style>
+  @page { size: A4 landscape; margin: 8mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0d0e11; color: #e8e6e1;
+         font: 13px/1.35 "Monocraft", ui-monospace, "Cascadia Mono", Consolas, monospace; }
+  .feuille { width: 1100px; margin: 0 auto; padding: 22px 24px 18px; background: #0d0e11; }
+  .titre { display: flex; align-items: baseline; gap: 16px; margin-bottom: 14px; }
+  .titre h1 { margin: 0; font-size: 26px; letter-spacing: 3px; }
+  .titre span { color: #8b8f99; }
+  .titre code { margin-left: auto; color: #8b8f99; }
+  .syntaxe { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+  .syntaxe code { background: #1a1c22; border: 1px solid #2a2d35; border-radius: 6px; padding: 6px 10px; font-size: 14px; }
+  .syntaxe .eq { color: #8b8f99; font-size: 16px; }
+  .syntaxe .note { color: #8b8f99; margin-left: auto; }
+  .grille { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .moteur { border: 2px solid var(--c); border-radius: 10px; padding: 10px 10px 12px;
+             background: linear-gradient(180deg, color-mix(in srgb, var(--c) 14%, transparent), transparent 70%); }
+  .moteur header { display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+  .moteur h2 { margin: 0; font-size: 28px; color: var(--c); letter-spacing: 1px; }
+  .moteur header span { color: #a9adb6; font-size: 12px; }
+  .moteur header em { margin-left: auto; font-style: normal; color: #8b8f99; font-size: 12px; }
+  .rang { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 6px; min-height: 0; }
+  .rang.commun { padding-bottom: 8px; border-bottom: 1px dashed #343844; margin-bottom: 8px; }
+  .rang.propres { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #343844; }
+  .chip { font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center;
+           justify-content: center; height: 50px; border-radius: 7px; border: 1px solid var(--c);
+           background: color-mix(in srgb, var(--c) 16%, #121318); color: var(--c); padding: 0; }
+  .chip b { font-size: 19px; line-height: 1; color: #f4f2ee; }
+  .chip i { font-style: normal; font-size: 11px; margin-top: 4px; }
+  .chip:hover { background: var(--c); } .chip:hover b, .chip:hover i { color: #0d0e11; }
+  .chip.vide { border: 1px dashed #2a2d35; background: transparent; cursor: default; }
+  .lignes { display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px; margin-top: 14px; }
+  .bloc { background: #15171c; border: 1px solid #2a2d35; border-radius: 8px; padding: 9px 12px; }
+  .bloc h3 { margin: 0 0 6px; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #8b8f99; font-weight: normal; }
+  .legende { display: flex; flex-wrap: wrap; gap: 3px 14px; font-size: 12px; color: #a9adb6; }
+  .legende b { color: #f4f2ee; }
+  .bloc pre { margin: 0; font: inherit; font-size: 12.5px; white-space: pre-wrap; }
+  .c { color: #7d818b; } .r { color: #ff6b77; }
+  .rappel { margin-top: 8px; color: #8b8f99; font-size: 11px; display: flex; gap: 18px; }
+  .rappel b { color: #e8e6e1; font-weight: normal; }
+  #toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #e8e6e1; color: #0d0e11;
+           padding: 6px 12px; border-radius: 6px; opacity: 0; transition: opacity .2s; }
+  #toast.vu { opacity: 1; }
+  @media print { body, .feuille { -webkit-print-color-adjust: exact; print-color-adjust: exact; } #toast { display: none; } }
+</style></head>
+<body><div class="feuille" id="feuille">
+  <div class="titre"><h1>MACHINEDRUM</h1><span>1096 sons · aide-mémoire Strudel</span>
+    <code>samples('github:533D5/strudel-samples')</code></div>
+
+  <div class="syntaxe">
+    <code>s("trx_bd:4")</code><span class="eq">=</span><code>s("bd:4").bank("trx")</code>
+    <span class="eq">→</span><code>trx_bd_05.wav</code>
+    <span class="note">gros mot = nom · petit chiffre = nb de sons (n de 0 à nb−1)</span>
+  </div>
+
+  <div class="grille">
+    <section class="moteur" style="--c:#ff8a3d">
+      <header><h2>trx</h2><span>analogique</span><em>344</em></header>
+      <div class="rang commun"><button class="chip" data-k="trx_bd" title="s(&quot;trx_bd&quot;) · :0 à :31"><b>bd</b><i>32</i></button><button class="chip" data-k="trx_sd" title="s(&quot;trx_sd&quot;) · :0 à :31"><b>sd</b><i>32</i></button><button class="chip" data-k="trx_rs" title="s(&quot;trx_rs&quot;) · :0 à :31"><b>rs</b><i>32</i></button><button class="chip" data-k="trx_hh" title="s(&quot;trx_hh&quot;) · :0 à :15"><b>hh</b><i>16</i></button></div>
+      <div class="rang"><button class="chip" data-k="trx_cp" title="s(&quot;trx_cp&quot;) · :0 à :31"><b>cp</b><i>32</i></button><button class="chip" data-k="trx_cb" title="s(&quot;trx_cb&quot;) · :0 à :31"><b>cb</b><i>32</i></button></div>
+      <div class="rang propres"><button class="chip" data-k="trx_xt" title="s(&quot;trx_xt&quot;) · :0 à :31"><b>xt</b><i>32</i></button><button class="chip" data-k="trx_ma" title="s(&quot;trx_ma&quot;) · :0 à :7"><b>ma</b><i>8</i></button><button class="chip" data-k="trx_b2" title="s(&quot;trx_b2&quot;) · :0 à :31"><b>b2</b><i>32</i></button><button class="chip" data-k="trx_s2" title="s(&quot;trx_s2&quot;) · :0 à :31"><b>s2</b><i>32</i></button><button class="chip" data-k="trx_cy" title="s(&quot;trx_cy&quot;) · :0 à :15"><b>cy</b><i>16</i></button><button class="chip" data-k="trx_cl" title="s(&quot;trx_cl&quot;) · :0 à :15"><b>cl</b><i>16</i></button><button class="chip" data-k="trx_xc" title="s(&quot;trx_xc&quot;) · :0 à :31"><b>xc</b><i>32</i></button></div>
+    </section>
+    <section class="moteur" style="--c:#3dc7ff">
+      <header><h2>efm</h2><span>FM</span><em>224</em></header>
+      <div class="rang commun"><button class="chip" data-k="efm_bd" title="s(&quot;efm_bd&quot;) · :0 à :31"><b>bd</b><i>32</i></button><button class="chip" data-k="efm_sd" title="s(&quot;efm_sd&quot;) · :0 à :31"><b>sd</b><i>32</i></button><button class="chip" data-k="efm_rs" title="s(&quot;efm_rs&quot;) · :0 à :31"><b>rs</b><i>32</i></button><button class="chip" data-k="efm_hh" title="s(&quot;efm_hh&quot;) · :0 à :31"><b>hh</b><i>32</i></button></div>
+      <div class="rang"><button class="chip" data-k="efm_cp" title="s(&quot;efm_cp&quot;) · :0 à :31"><b>cp</b><i>32</i></button><button class="chip" data-k="efm_cb" title="s(&quot;efm_cb&quot;) · :0 à :31"><b>cb</b><i>32</i></button></div>
+      <div class="rang propres"><button class="chip" data-k="efm_xt" title="s(&quot;efm_xt&quot;) · :0 à :31"><b>xt</b><i>32</i></button></div>
+    </section>
+    <section class="moteur" style="--c:#7ddc6b">
+      <header><h2>e12</h2><span>samples 12 bits</span><em>240</em></header>
+      <div class="rang commun"><button class="chip" data-k="e12_bd" title="s(&quot;e12_bd&quot;) · :0 à :15"><b>bd</b><i>16</i></button><button class="chip" data-k="e12_sd" title="s(&quot;e12_sd&quot;) · :0 à :15"><b>sd</b><i>16</i></button><button class="chip" data-k="e12_rs" title="s(&quot;e12_rs&quot;) · :0 à :15"><b>rs</b><i>16</i></button><button class="chip" data-k="e12_hh" title="s(&quot;e12_hh&quot;) · :0 à :31"><b>hh</b><i>32</i></button></div>
+      <div class="rang"><button class="chip" data-k="e12_cp" title="s(&quot;e12_cp&quot;) · :0 à :15"><b>cp</b><i>16</i></button><button class="chip" data-k="e12_cb" title="s(&quot;e12_cb&quot;) · :0 à :15"><b>cb</b><i>16</i></button></div>
+      <div class="rang propres"><button class="chip" data-k="e12_tt" title="s(&quot;e12_tt&quot;) · :0 à :15"><b>tt</b><i>16</i></button><button class="chip" data-k="e12_rc" title="s(&quot;e12_rc&quot;) · :0 à :15"><b>rc</b><i>16</i></button><button class="chip" data-k="e12_cc" title="s(&quot;e12_cc&quot;) · :0 à :15"><b>cc</b><i>16</i></button><button class="chip" data-k="e12_br" title="s(&quot;e12_br&quot;) · :0 à :15"><b>br</b><i>16</i></button><button class="chip" data-k="e12_ta" title="s(&quot;e12_ta&quot;) · :0 à :15"><b>ta</b><i>16</i></button><button class="chip" data-k="e12_tr" title="s(&quot;e12_tr&quot;) · :0 à :15"><b>tr</b><i>16</i></button><button class="chip" data-k="e12_sh" title="s(&quot;e12_sh&quot;) · :0 à :15"><b>sh</b><i>16</i></button><button class="chip" data-k="e12_bc" title="s(&quot;e12_bc&quot;) · :0 à :15"><b>bc</b><i>16</i></button></div>
+    </section>
+    <section class="moteur" style="--c:#c58bff">
+      <header><h2>pi</h2><span>modèle physique</span><em>288</em></header>
+      <div class="rang commun"><button class="chip" data-k="pi_bd" title="s(&quot;pi_bd&quot;) · :0 à :31"><b>bd</b><i>32</i></button><button class="chip" data-k="pi_sd" title="s(&quot;pi_sd&quot;) · :0 à :31"><b>sd</b><i>32</i></button><button class="chip" data-k="pi_rs" title="s(&quot;pi_rs&quot;) · :0 à :31"><b>rs</b><i>32</i></button><button class="chip" data-k="pi_hh" title="s(&quot;pi_hh&quot;) · :0 à :31"><b>hh</b><i>32</i></button></div>
+      <div class="rang"><span class="chip vide"></span><span class="chip vide"></span></div>
+      <div class="rang propres"><button class="chip" data-k="pi_ma" title="s(&quot;pi_ma&quot;) · :0 à :31"><b>ma</b><i>32</i></button><button class="chip" data-k="pi_rc" title="s(&quot;pi_rc&quot;) · :0 à :31"><b>rc</b><i>32</i></button><button class="chip" data-k="pi_cc" title="s(&quot;pi_cc&quot;) · :0 à :31"><b>cc</b><i>32</i></button><button class="chip" data-k="pi_mt" title="s(&quot;pi_mt&quot;) · :0 à :31"><b>mt</b><i>32</i></button><button class="chip" data-k="pi_ml" title="s(&quot;pi_ml&quot;) · :0 à :31"><b>ml</b><i>32</i></button></div>
+    </section></div>
+
+  <div class="rappel"><span>── ligne 1 : <b>bd sd rs hh</b> dans les 4 moteurs</span>
+    <span>── ligne 2 : <b>cp cb</b> partout sauf pi</span><span>── en bas : propres au moteur</span>
+    <span style="margin-left:auto">clic sur une case = copie s("…")</span></div>
+
+  <div class="lignes">
+    <div class="bloc"><h3>Légende</h3><div class="legende"><span><b>bd</b> grosse caisse</span> <span><b>sd</b> caisse claire</span> <span><b>rs</b> rimshot</span> <span><b>hh</b> charleston</span> <span><b>cp</b> clap</span> <span><b>cb</b> cowbell</span> <span><b>xt</b> tom</span> <span><b>tt</b> toms</span> <span><b>b2</b> grosse caisse 2</span> <span><b>s2</b> caisse claire 2</span> <span><b>br</b> caisse claire balais</span> <span><b>ma</b> maracas</span> <span><b>sh</b> shaker</span> <span><b>ta</b> tambourin</span> <span><b>tr</b> triangle</span> <span><b>cl</b> claves</span> <span><b>xc</b> congas</span> <span><b>bc</b> bongos / congas</span> <span><b>cy</b> cymbale</span> <span><b>rc</b> ride</span> <span><b>cc</b> crash</span> <span><b>mt</b> PI-MT</span> <span><b>ml</b> Metallica (métal)</span></div></div>
+    <div class="bloc"><h3>À retenir</h3><pre><span class="c">// sans bank : on mélange les moteurs</span>
+s("trx_bd e12_sd:3 pi_ml efm_hh*2")
+<span class="c">// avec bank : 1 moteur, ou 1 par cycle</span>
+s("bd sd, hh*8").bank("&lt;trx efm e12 pi&gt;")
+<span class="r">!</span> bank = toute la ligne → 2 lignes pour mélanger
+<span class="r">!</span> Strudel : rimshot = rim (ici rs), mt = tom (ici PI-MT)</pre></div>
+  </div>
+</div>
+<div id="toast"></div>
+<script>
+  (function () {
+    var toast = document.getElementById('toast'), t;
+    function vu(x) { toast.textContent = x; toast.classList.add('vu'); clearTimeout(t);
+      t = setTimeout(function () { toast.classList.remove('vu'); }, 1200); }
+    function secours(x) { try { var z = document.createElement('textarea'); z.value = x; document.body.appendChild(z);
+      z.select(); document.execCommand('copy'); document.body.removeChild(z); vu('copié : ' + x); } catch (e) { vu(x); } }
+    document.querySelectorAll('.chip[data-k]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var x = 's("' + b.getAttribute('data-k') + '")';
+        try { if (navigator.clipboard) { navigator.clipboard.writeText(x).then(function () { vu('copié : ' + x); },
+          function () { secours(x); }); return; } } catch (e) {}
+        secours(x);
+      });
+    });
+  })();
+</script>
+</body></html>

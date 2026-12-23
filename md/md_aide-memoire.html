@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machinedrum · sons dispo dans Strudel</title>
+<style>
+  :root {
+    --fond: #101114; --carte: #181a1f; --trait: #2a2d35; --texte: #e8e6e1; --doux: #8b8f99;
+    --trx: #ff8a3d; --efm: #3dc7ff; --e12: #7ddc6b; --pi: #c58bff;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fond); color: var(--texte);
+         font: 14px/1.45 "Monocraft", ui-monospace, "Cascadia Mono", Consolas, monospace; }
+  main { max-width: 1080px; margin: 0 auto; padding: 28px 22px 40px; }
+  h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: .5px; }
+  h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--doux);
+        margin: 28px 0 10px; }
+  .sous { color: var(--doux); margin: 0 0 18px; }
+  code, pre { font-family: inherit; }
+  pre { margin: 0; white-space: pre-wrap; }
+  .bloc { background: var(--carte); border: 1px solid var(--trait); border-radius: 8px; padding: 12px 14px; }
+  .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .deux h3 { margin: 0 0 6px; font-size: 13px; color: var(--doux); font-weight: normal; }
+  .regle { margin-top: 10px; color: var(--doux); }
+  .regle b { color: var(--texte); }
+  table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0 4px; }
+  thead th { position: sticky; top: 0; background: var(--fond); z-index: 1; padding: 6px 4px; }
+  th.moteur code { display: block; font-size: 16px; }
+  th.moteur span, th.nom span { display: block; font-weight: normal; font-size: 11px; color: var(--doux); }
+  th.moteur.trx code { color: var(--trx); } th.moteur.efm code { color: var(--efm); }
+  th.moteur.e12 code { color: var(--e12); } th.moteur.pi code { color: var(--pi); }
+  th.nom { text-align: left; padding: 4px 8px; background: var(--carte);
+            border: 1px solid var(--trait); border-right: 0; border-radius: 6px 0 0 6px; }
+  th.nom code { font-size: 16px; }
+  tr.groupe th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px;
+                  color: var(--doux); font-weight: normal; padding: 14px 4px 2px; }
+  td { padding: 0 3px; text-align: center; }
+  td.vide { color: #3a3e48; }
+  button.son { width: 100%; display: flex; align-items: baseline; justify-content: center; gap: 8px;
+                padding: 7px 4px; border-radius: 6px; cursor: pointer; font: inherit;
+                background: transparent; border: 1px solid; }
+  button.son b { font-size: 15px; }
+  button.son small { font-size: 11px; opacity: .75; }
+  button.son.trx { color: var(--trx); border-color: var(--trx); background: rgba(255,138,61,.10); }
+  button.son.efm { color: var(--efm); border-color: var(--efm); background: rgba(61,199,255,.10); }
+  button.son.e12 { color: var(--e12); border-color: var(--e12); background: rgba(125,220,107,.10); }
+  button.son.pi  { color: var(--pi);  border-color: var(--pi);  background: rgba(197,139,255,.10); }
+  button.son:hover { filter: brightness(1.3); }
+  .astuce { color: var(--doux); font-size: 12px; margin: 6px 0 0; }
+  .piege { border-left: 3px solid #ff5f6d; }
+  .piege p { margin: 0 0 8px; } .piege p:last-child { margin: 0; }
+  .c { color: var(--doux); }
+  #toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--texte);
+           color: var(--fond); padding: 6px 12px; border-radius: 6px; opacity: 0; transition: opacity .2s; }
+  #toast.vu { opacity: 1; }
+  footer { margin-top: 26px; color: var(--doux); font-size: 12px; }
+  @media (max-width: 720px) { .deux { grid-template-columns: 1fr; } th.nom span, th.moteur span, button.son small { display: none; } }
+  @media print {
+    :root { --fond: #fff; --carte: #f6f6f6; --trait: #ccc; --texte: #111; --doux: #555;
+             --trx: #c4500c; --efm: #0a7fae; --e12: #2f8a1f; --pi: #7a3fc4; }
+    #toast, .astuce { display: none; }
+    thead th { position: static; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>MACHINEDRUM · sons dispo dans Strudel</h1>
+  <p class="sous">1096 sons · 4 moteurs · dossier <code>md/</code> du dépôt <code>533D5/strudel-samples</code></p>
+
+  <div class="bloc"><pre><span class="c">// à mettre en haut du code</span>
+samples('github:533D5/strudel-samples')</pre></div>
+
+  <h2>2 façons d'appeler un son</h2>
+  <div class="deux">
+    <div class="bloc"><h3>Sans bank : on mélange les moteurs</h3>
+<pre>s("trx_bd e12_sd:3 pi_ml efm_hh*2")</pre></div>
+    <div class="bloc"><h3>Avec bank : un moteur entier, noms courts</h3>
+<pre>s("bd sd, hh*8").bank("trx")</pre></div>
+  </div>
+  <p class="regle"><b>trx_bd:4</b> = <b>s("bd:4").bank("trx")</b> = le fichier <b>trx_bd_05.wav</b> · le numéro dans Strudel est le numéro du fichier moins 1</p>
+
+  <h2>Ce qu'il y a dans chaque moteur</h2>
+  <table>
+    <colgroup><col style="width:24%"><col><col><col><col></colgroup>
+    <thead><tr><th></th><th class="moteur trx"><code>trx</code><span>émulation analogique</span></th><th class="moteur efm"><code>efm</code><span>synthèse FM</span></th><th class="moteur e12"><code>e12</code><span>samples 12 bits</span></th><th class="moteur pi"><code>pi</code><span>modélisation physique</span></th></tr></thead>
+    <tbody>
+      <tr class="groupe"><th colspan="5">Communs aux 4 moteurs</th></tr><tr><th class="nom"><code>bd</code><span>grosse caisse</span></th><td><button class="son trx" data-copy='s("trx_bd")' title="Copier s(&quot;trx_bd&quot;)"><b>32</b><small>0–31</small></button></td><td><button class="son efm" data-copy='s("efm_bd")' title="Copier s(&quot;efm_bd&quot;)"><b>32</b><small>0–31</small></button></td><td><button class="son e12" data-copy='s("e12_bd")' title="Copier s(&quot;e12_bd&quot;)"><b>16</b><small>0–15</small></button></td><td><button class="son pi" data-copy='s("pi_bd")' title="Copier s(&quot;pi_bd&quot;)"><b>32</b><small>0–31</small></button></td></tr><tr><th class="nom"><code>sd</code><span>caisse claire</span></th><td><button class="son trx" data-copy='s("trx_sd")' title="Copier s(&quot;trx_sd&quot;)"><b>32</b><small>0–31</small></button></td><td><button class="son efm" data-copy='s("efm_sd")' title="Copier s(&quot;efm_sd&quot;)"><b>32</b><small>0–31</small></button></td><td><button class="son e12" data-copy='s("e12_sd")' title="Copier s(&quot;e12_sd&quot;)"><b>16</b><small>0–15</small></button></td><td><button class="son pi" data-copy='s("pi_sd")' title="Copier s(&quot;pi_sd&quot;)"><b>32</b><small>0–31</small></button></td></tr><tr><th class="nom"><code>rs</code><span>rimshot</span></th><td><button class="son trx" data-copy='s("trx_rs")' title="Copier s(&quot;trx_rs&quot;)"><b>32</b><small>0–31</small></button></td><td><button class="son efm" data-copy='s("efm_rs")' title="Copier s(&quot;efm_rs&quot;)"><b>32</b><small>0–31</small></button></td><td><button class="son e12" data-copy='s("e12_rs")' title="Copier s(&quot;e12_rs&quot;)"><b>16</b><small>0–15</small></button></td><td><button class="son pi" data-copy='s("pi_rs")' title="Copier s(&quot;pi_rs&quot;)"><b>32</b><small>0–31</small></button></td></tr><tr><th class="nom"><code>hh</code><span>charleston</span></th><td><button class="son trx" data-copy='s("trx_hh")' title="Copier s(&quot;trx_hh&quot;)"><b>16</b><small>0–15</small></button></td><td><button class="son efm" data-copy='s("efm_hh")' title="Copier s(&quot;efm_hh&quot;)"><b>32</b><small>0–31</small></button></td><td><button class="son e12" data-copy='s("e12_hh")' title="Copier s(&quot;e12_hh&quot;)"><b>32</b><small>0–31</small></button></td><td><button class="son pi" data-copy='s("pi_hh")' title="Copier s(&quot;pi_hh&quot;)"><b>32</b><small>0–31</small></button></td></tr><tr class="groupe"><th colspan="5">Communs à 3</th></tr><tr><th class="nom"><code>cp</code><span>clap</span></th><td><button class="son trx" data-copy='s("trx_cp")' title="Copier s(&quot;trx_cp&quot;)"><b>32</b><small>0–31</small></button></td><td><button class="son efm" data-copy='s("efm_cp")' title="Copier s(&quot;efm_cp&quot;)"><b>32</b><small>0–31</small></button></td><td><button class="son e12" data-copy='s("e12_cp")' title="Copier s(&quot;e12_cp&quot;)"><b>16</b><small>0–15</small></button></td><td class="vide">·</td></tr><tr><th class="nom"><code>cb</code><span>cowbell</span></th><td><button class="son trx" data-copy='s("trx_cb")' title="Copier s(&quot;trx_cb&quot;)"><b>32</b><small>0–31</small></button></td><td><button class="son efm" data-copy='s("efm_cb")' title="Copier s(&quot;efm_cb&quot;)"><b>32</b><small>0–31</small></button></td><td><button class="son e12" data-copy='s("e12_cb")' title="Copier s(&quot;e12_cb&quot;)"><b>16</b><small>0–15</small></button></td><td class="vide">·</td></tr><tr class="groupe"><th colspan="5">Communs à 2</th></tr><tr><th class="nom"><code>xt</code><span>tom</span></th><td><button class="son trx" data-copy='s("trx_xt")' title="Copier s(&quot;trx_xt&quot;)"><b>32</b><small>0–31</small></button></td><td><button class="son efm" data-copy='s("efm_xt")' title="Copier s(&quot;efm_xt&quot;)"><b>32</b><small>0–31</small></button></td><td class="vide">·</td><td class="vide">·</td></tr><tr><th class="nom"><code>ma</code><span>maracas</span></th><td><button class="son trx" data-copy='s("trx_ma")' title="Copier s(&quot;trx_ma&quot;)"><b>8</b><small>0–7</small></button></td><td class="vide">·</td><td class="vide">·</td><td><button class="son pi" data-copy='s("pi_ma")' title="Copier s(&quot;pi_ma&quot;)"><b>32</b><small>0–31</small></button></td></tr><tr><th class="nom"><code>rc</code><span>ride</span></th><td class="vide">·</td><td class="vide">·</td><td><button class="son e12" data-copy='s("e12_rc")' title="Copier s(&quot;e12_rc&quot;)"><b>16</b><small>0–15</small></button></td><td><button class="son pi" data-copy='s("pi_rc")' title="Copier s(&quot;pi_rc&quot;)"><b>32</b><small>0–31</small></button></td></tr><tr><th class="nom"><code>cc</code><span>crash</span></th><td class="vide">·</td><td class="vide">·</td><td><button class="son e12" data-copy='s("e12_cc")' title="Copier s(&quot;e12_cc&quot;)"><b>16</b><small>0–15</small></button></td><td><button class="son pi" data-copy='s("pi_cc")' title="Copier s(&quot;pi_cc&quot;)"><b>32</b><small>0–31</small></button></td></tr><tr class="groupe"><th colspan="5">TRX seulement</th></tr><tr><th class="nom"><code>b2</code><span>grosse caisse 2</span></th><td><button class="son trx" data-copy='s("trx_b2")' title="Copier s(&quot;trx_b2&quot;)"><b>32</b><small>0–31</small></button></td><td class="vide">·</td><td class="vide">·</td><td class="vide">·</td></tr><tr><th class="nom"><code>s2</code><span>caisse claire 2</span></th><td><button class="son trx" data-copy='s("trx_s2")' title="Copier s(&quot;trx_s2&quot;)"><b>32</b><small>0–31</small></button></td><td class="vide">·</td><td class="vide">·</td><td class="vide">·</td></tr><tr><th class="nom"><code>cy</code><span>cymbale</span></th><td><button class="son trx" data-copy='s("trx_cy")' title="Copier s(&quot;trx_cy&quot;)"><b>16</b><small>0–15</small></button></td><td class="vide">·</td><td class="vide">·</td><td class="vide">·</td></tr><tr><th class="nom"><code>cl</code><span>claves</span></th><td><button class="son trx" data-copy='s("trx_cl")' title="Copier s(&quot;trx_cl&quot;)"><b>16</b><small>0–15</small></button></td><td class="vide">·</td><td class="vide">·</td><td class="vide">·</td></tr><tr><th class="nom"><code>xc</code><span>congas</span></th><td><button class="son trx" data-copy='s("trx_xc")' title="Copier s(&quot;trx_xc&quot;)"><b>32</b><small>0–31</small></button></td><td class="vide">·</td><td class="vide">·</td><td class="vide">·</td></tr><tr class="groupe"><th colspan="5">E12 seulement</th></tr><tr><th class="nom"><code>tt</code><span>toms</span></th><td class="vide">·</td><td class="vide">·</td><td><button class="son e12" data-copy='s("e12_tt")' title="Copier s(&quot;e12_tt&quot;)"><b>16</b><small>0–15</small></button></td><td class="vide">·</td></tr><tr><th class="nom"><code>br</code><span>caisse claire balais</span></th><td class="vide">·</td><td class="vide">·</td><td><button class="son e12" data-copy='s("e12_br")' title="Copier s(&quot;e12_br&quot;)"><b>16</b><small>0–15</small></button></td><td class="vide">·</td></tr><tr><th class="nom"><code>ta</code><span>tambourin</span></th><td class="vide">·</td><td class="vide">·</td><td><button class="son e12" data-copy='s("e12_ta")' title="Copier s(&quot;e12_ta&quot;)"><b>16</b><small>0–15</small></button></td><td class="vide">·</td></tr><tr><th class="nom"><code>tr</code><span>triangle</span></th><td class="vide">·</td><td class="vide">·</td><td><button class="son e12" data-copy='s("e12_tr")' title="Copier s(&quot;e12_tr&quot;)"><b>16</b><small>0–15</small></button></td><td class="vide">·</td></tr><tr><th class="nom"><code>sh</code><span>shaker</span></th><td class="vide">·</td><td class="vide">·</td><td><button class="son e12" data-copy='s("e12_sh")' title="Copier s(&quot;e12_sh&quot;)"><b>16</b><small>0–15</small></button></td><td class="vide">·</td></tr><tr><th class="nom"><code>bc</code><span>bongos / congas</span></th><td class="vide">·</td><td class="vide">·</td><td><button class="son e12" data-copy='s("e12_bc")' title="Copier s(&quot;e12_bc&quot;)"><b>16</b><small>0–15</small></button></td><td class="vide">·</td></tr><tr class="groupe"><th colspan="5">PI seulement</th></tr><tr><th class="nom"><code>mt</code><span>PI-MT</span></th><td class="vide">·</td><td class="vide">·</td><td class="vide">·</td><td><button class="son pi" data-copy='s("pi_mt")' title="Copier s(&quot;pi_mt&quot;)"><b>32</b><small>0–31</small></button></td></tr><tr><th class="nom"><code>ml</code><span>Metallica (métal)</span></th><td class="vide">·</td><td class="vide">·</td><td class="vide">·</td><td><button class="son pi" data-copy='s("pi_ml")' title="Copier s(&quot;pi_ml&quot;)"><b>32</b><small>0–31</small></button></td></tr>
+    </tbody>
+  </table>
+  <p class="astuce">Le gros chiffre = nombre de sons, le petit = numéros à utiliser après <code>:</code> · clique sur une case pour copier <code>s("…")</code></p>
+
+  <h2>Exemples</h2>
+  <div class="bloc"><pre><span class="c">// changer de moteur à chaque cycle (bd sd rs hh existent partout)</span>
+s("bd sd, hh*8").bank("&lt;trx efm e12 pi&gt;")
+
+<span class="c">// un son au hasard parmi les 32 congas TRX</span>
+s("trx_xc*8").n(irand(32))
+
+<span class="c">// sons propres à un moteur, avec bank</span>
+s("bd xc xc cl, ~ s2").bank("trx")
+s("bd tt br tt, ta*4").bank("e12")
+
+<span class="c">// la TRX face à la 909 intégrée (noms communs : bd sd hh cp cb)</span>
+s("bd sd, hh*8").bank("&lt;trx RolandTR909&gt;")</pre></div>
+
+  <h2>Pièges</h2>
+  <div class="bloc piege">
+    <p><b>.bank() s'applique à toute la ligne.</b> <code>s("bd e12_br").bank("trx")</code> cherche <code>trx_e12_br</code>, qui n'existe pas. Mélanger = deux lignes :</p>
+    <pre>$: s("bd*4, hh*8").bank("trx")
+$: s("~ e12_br ~ pi_ml")</pre>
+    <p style="margin-top:10px"><b>Faux amis avec les banques intégrées :</b> Strudel appelle le rimshot <code>rim</code> (ici <code>rs</code>), et chez lui <code>mt</code> est un tom médium (ici <code>mt</code> = PI-MT, autre chose).</p>
+  </div>
+
+  <footer>Fichiers : md/&lt;moteur&gt;/&lt;moteur&gt;_&lt;son&gt;/&lt;moteur&gt;_&lt;son&gt;_NN.wav · 48 kHz, 24 bits, mono</footer>
+</main>
+<div id="toast">copié</div>
+<script>
+  (function () {
+    var toast = document.getElementById('toast'), t;
+    function montrer(txt) { toast.textContent = txt; toast.classList.add('vu');
+      clearTimeout(t); t = setTimeout(function () { toast.classList.remove('vu'); }, 1200); }
+    function copier(txt) {
+      try { if (navigator.clipboard) { navigator.clipboard.writeText(txt).then(
+        function () { montrer('copié : ' + txt); }, function () { secours(txt); }); return; } } catch (e) {}
+      secours(txt);
+    }
+    function secours(txt) {
+      try { var z = document.createElement('textarea'); z.value = txt; document.body.appendChild(z);
+        z.select(); document.execCommand('copy'); document.body.removeChild(z); montrer('copié : ' + txt); }
+      catch (e) { montrer(txt); }
+    }
+    document.querySelectorAll('button.son').forEach(function (b) {
+      b.addEventListener('click', function () { copier(b.getAttribute('data-copy')); });
+    });
+  })();
+</script>
+</body>
+</html>
